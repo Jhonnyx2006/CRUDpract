@@ -1,0 +1,6 @@
+
+
+https://docs.spring.io/spring-data/jpa/reference/jpa/entity-persistence.html
+
+https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt/versions?sort=usages
+
