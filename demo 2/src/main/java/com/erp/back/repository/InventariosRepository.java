@@ -7,7 +7,7 @@ public interface InventariosRepository extends Repository<Inventarios, Integer> 
     @NativeQuery("SELECT * FROM Inventarios")
     Collection<Inventarios> getAllInventarios();
 
-    @NativeQuery("SELECT * FROM Inventarios WHERE id_inventario = ?1")
+    @NativeQuery("SELECT * FROM Inventarios WHERE id_inventarios = ?1")
     Optional<Inventarios> buscarPorId(Integer idInventario);
 
     @NativeQuery("SELECT * FROM Inventarios WHERE id_articulo = ?1")

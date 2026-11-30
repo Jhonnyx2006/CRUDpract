@@ -8,8 +8,8 @@ public class Inventarios {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_inventario")
-    private Integer idInventario;
+    @Column(name = "id_inventarios")
+    private Integer idInventarios;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_articulo", nullable = false)
@@ -33,12 +33,12 @@ public class Inventarios {
         this.sucursal = sucursal;
     }
 
-    public Integer getIdInventario() {
-        return idInventario;
+    public Integer getIdInventarios() {
+        return idInventarios;
     }
 
-    public void setIdInventario(Integer idInventario) {
-        this.idInventario = idInventario;
+    public void setIdInventarios(Integer idInventarios) {
+        this.idInventarios = idInventarios;
     }
 
     public Integer getStock() {
