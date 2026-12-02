@@ -26,6 +26,11 @@ export JWT_SECRET="$(openssl rand -hex 32)"
 Keep the secret outside the repository. The frontend stores the access token for
 the current browser session and sends it with protected API requests.
 
+Administrators can create and modify accounts from the **Usuarios** section.
+New passwords are stored as BCrypt hashes; when modifying an existing account,
+leave the password field empty to keep its current password. The backend
+restricts `/api/usuarios` to accounts with the `ADMIN` role.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

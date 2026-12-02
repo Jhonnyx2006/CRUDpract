@@ -28,6 +28,11 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.NOT_FOUND, "Recurso no encontrado", ex.getMessage(), null);
     }
 
+    @ExceptionHandler(DuplicateEmailException.class)
+    public ResponseEntity<ApiError> duplicateEmail(DuplicateEmailException ex) {
+        return build(HttpStatus.CONFLICT, "Correo duplicado", ex.getMessage(), null);
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ApiError> badRequest(IllegalArgumentException ex) {
         return build(HttpStatus.BAD_REQUEST, "Petición inválida", ex.getMessage(), null);
