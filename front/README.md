@@ -12,6 +12,20 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Login
+
+The backend authenticates accounts from the `usuarios` table using their email,
+BCrypt password hash, and `ADMIN` or `VENDEDOR` role. Before starting Spring Boot,
+set `JWT_SECRET` to a random value of at least 32 characters. For local
+development on macOS, generate one with:
+
+```bash
+export JWT_SECRET="$(openssl rand -hex 32)"
+```
+
+Keep the secret outside the repository. The frontend stores the access token for
+the current browser session and sends it with protected API requests.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

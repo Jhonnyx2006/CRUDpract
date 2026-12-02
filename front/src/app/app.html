@@ -1,1 +1,21 @@
+@if (auth.currentUser(); as user) {
+  <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-8">
+    <span class="font-semibold text-slate-800">ERP</span>
+    <div class="flex items-center gap-3 text-sm">
+      <span class="text-slate-600">
+        {{ user.nombre }} {{ user.apellido }}
+        <span class="ml-1 rounded-full bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700">
+          {{ user.rol }}
+        </span>
+      </span>
+      <button
+        type="button"
+        (click)="logout()"
+        class="rounded-lg border border-slate-300 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50">
+        Cerrar sesión
+      </button>
+    </div>
+  </header>
+}
+
 <router-outlet />
