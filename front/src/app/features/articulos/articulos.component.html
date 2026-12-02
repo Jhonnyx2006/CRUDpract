@@ -1,0 +1,211 @@
+<div class="min-h-screen bg-slate-50 p-4 sm:p-6 lg:p-8">
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Toolbar -->
+    <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-800">
+        Artículos <span class="text-slate-400 font-medium">({{ totalElements() }})</span>
+      </h2>
+      <button
+        class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 active:bg-indigo-800"
+        (click)="openCreate()">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        Nuevo artículo
+      </button>
+    </header>
+
+    <!-- Error -->
+    @if (error()) {
+      <div class="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <svg class="h-5 w-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+        <span>{{ error() }}</span>
+      </div>
+    }
+
+    <!-- Loading -->
+    @if (loading()) {
+      <div class="flex items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-10 text-slate-500">
+        <svg class="h-5 w-5 animate-spin text-indigo-600" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+        </svg>
+        <span>Cargando…</span>
+      </div>
+    } @else {
+      <!-- Tabla -->
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">ID</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Nombre</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">SKU</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Sección</th>
+                <th class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">Precio</th>
+                <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">Activo</th>
+                <th class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">Acciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white">
+              @for (a of articulos(); track a.id) {
+                <tr class="transition hover:bg-slate-50">
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-500">{{ a.id }}</td>
+                  <td class="px-4 py-3 font-medium text-slate-800">{{ a.nombre }}</td>
+                  <td class="px-4 py-3 font-mono text-xs text-slate-600">{{ a.sku }}</td>
+                  <td class="px-4 py-3 text-slate-600">{{ a.seccionNombre }}</td>
+                  <td class="whitespace-nowrap px-4 py-3 text-right font-medium text-slate-800">
+                    {{ a.precio | currency:'MXN' }}
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-3 text-center">
+                    @if (a.activo) {
+                      <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                        Sí
+                      </span>
+                    } @else {
+                      <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 ring-1 ring-inset ring-slate-200">
+                        <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                        No
+                      </span>
+                    }
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-3 text-right">
+                    <div class="inline-flex gap-2">
+                      <button
+                        class="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                        (click)="openEdit(a)">
+                        Editar
+                      </button>
+                      <button
+                        class="rounded-md border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-600 shadow-sm transition hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                        (click)="remove(a)">
+                        Eliminar
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="7" class="px-4 py-12 text-center text-sm text-slate-500">
+                    <svg class="mx-auto mb-3 h-10 w-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                    </svg>
+                    Sin artículos
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Paginación -->
+      <div class="mt-4 flex items-center justify-between">
+        <button
+          class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white"
+          (click)="prevPage()" [disabled]="page() === 0">
+          ‹ Anterior
+        </button>
+        <span class="text-sm text-slate-600">
+          Página <span class="font-semibold text-slate-900">{{ page() + 1 }}</span>
+          de <span class="font-semibold text-slate-900">{{ totalPages() }}</span>
+        </span>
+        <button
+          class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white"
+          (click)="nextPage()" [disabled]="page() >= totalPages() - 1">
+          Siguiente ›
+        </button>
+      </div>
+    }
+
+    <!-- Modal -->
+    @if (modalOpen()) {
+      <div class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm transition-opacity" (click)="close()"></div>
+
+      <div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4">
+        <div class="w-full max-w-lg rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/5">
+          <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+            <h3 class="text-lg font-semibold text-slate-800">
+              {{ editingId() == null ? 'Nuevo artículo' : 'Editar artículo' }}
+            </h3>
+            <button
+              class="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+              (click)="close()" type="button">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <form [formGroup]="form" (ngSubmit)="save()" class="space-y-4 px-6 py-5">
+            <label class="block">
+              <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Sección ID</span>
+              <input type="number" formControlName="seccionId"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+            </label>
+
+            <label class="block">
+              <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Nombre</span>
+              <input formControlName="nombre"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+            </label>
+
+            <label class="block">
+              <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Descripción</span>
+              <textarea formControlName="descripcion" rows="3"
+                class="w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"></textarea>
+            </label>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label class="block">
+                <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Precio</span>
+                <input type="number" step="0.01" formControlName="precio"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+              </label>
+              <label class="block">
+                <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">SKU</span>
+                <input formControlName="sku"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+              </label>
+              <label class="block">
+                <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Marca</span>
+                <input formControlName="marca"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+              </label>
+              <label class="block">
+                <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Modelo</span>
+                <input formControlName="modelo"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+              </label>
+            </div>
+
+            <label class="inline-flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2">
+              <input type="checkbox" formControlName="activo"
+                class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 focus:ring-offset-0">
+              <span class="text-sm font-medium text-slate-700">Activo</span>
+            </label>
+
+            <div class="flex justify-end gap-2 border-t border-slate-100 pt-4">
+              <button type="button" (click)="close()"
+                class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">
+                Cancelar
+              </button>
+              <button type="submit"
+                class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                [disabled]="form.invalid">
+                Guardar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    }
+  </div>
+</div>

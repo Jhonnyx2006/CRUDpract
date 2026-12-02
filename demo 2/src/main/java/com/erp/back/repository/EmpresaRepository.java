@@ -1,11 +1,17 @@
 package com.erp.back.repository;
 
-import org.hibernate.validator.constraints.UUID;
+
+
+import org.springframework.data.jpa.repository.NativeQuery;
+
+import com.erp.back.entidad.Empresa;
+
+
+
+import com.erp.back.entidad.*;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.UUID;
+
 
  
-public interface EmpresaRepository extends EntidadRepository<UUID> {
-    
-    
-
-
-}
+public interface EmpresaRepository    extends JpaRepository<Empresa, UUID> {}
